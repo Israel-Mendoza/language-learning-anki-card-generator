@@ -12,3 +12,17 @@ Allowed values:
 - acquisition direction in v3: `active_recall`, `passive_recognition`, `exclude`, `undetermined`
 - recommendation: `active`, `passive`, `exclude`, `review`
 - confidence: `low`, `medium`, `high`
+
+## Note-draft contracts
+
+- Existing schema-v1 lesson draft artifacts remain on the legacy validator path and are not migrated in place.
+- New generic drafts use `schemas/anki-notes-v2.schema.json`, an approved-target manifest matching `schemas/approved-targets.schema.json`, and a note-type config matching `schemas/note-type-config.schema.json`.
+- The current configured active/passive fields are in `schemas/note-types.json`. The validator runs Draft 2020-12 schemas and adds configured order and cross-artifact checks. Template rendering and linguistic quality still require review.
+
+Generic note-draft validation command:
+
+```bash
+python3 scripts/validate_anki_notes.py output/path-to-drafts.json
+```
+
+The validator reads `approved_targets_file` and `note_type_config_file` relative to the draft file. `--approvals` and `--note-types` override those references. The manifest's `assessment_file` is resolved relative to the manifest and must identify the matching schema-v3 assessment.

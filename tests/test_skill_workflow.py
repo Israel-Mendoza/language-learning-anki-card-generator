@@ -77,11 +77,13 @@ class SkillBundleTests(unittest.TestCase):
         self.assertIn("regression context only", body)
         self.assertIn("inspect the currently supplied lesson images", body)
 
-    def test_pipeline_does_not_claim_unimplemented_resume_or_passive_validation(self):
+    def test_pipeline_scopes_resume_and_generic_validator_capabilities(self):
         body = read(PIPELINE).lower()
         self.assertIn("persistent resumability is planned but not implemented", body)
         self.assertIn("do not offer “resume from a session artifact”", body)
-        self.assertIn("current code cannot validate generic passive/reversed drafts", body)
+        self.assertIn("legacy schema-v1 drafts retain their lesson 15/16-specific compatibility path", body)
+        self.assertIn("generic schema-v2 drafts use the approved-target manifest", body)
+        self.assertIn("does not validate anki template rendering", body)
         self.assertIn("not live jira tickets", body)
 
     def test_existing_approved_lesson15_drafts_keep_single_target(self):

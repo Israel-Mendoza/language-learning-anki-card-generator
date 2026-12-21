@@ -70,8 +70,8 @@ LLAP-07 Learner diagnostic ─────────────────�
 **Acceptance criteria**
 
 - JSON Schema validation runs for both assessment and note artifacts, with cross-field checks reported separately.
-- The note validator gets note type, ordered fields, target list, and direction from configuration/approved assessment rather than a Lesson 15/16 registry.
-- It supports the configured active and passive note types, including Cloze Bilingual and Clozed Bilingual Reversed when templates are available.
+- The note validator gets field order from note-type configuration and the target/direction allowlist from a user-approved manifest linked to a schema-v3 assessment, rather than a Lesson 15/16 registry.
+- It supports configured active and passive note types, including Cloze Bilingual and Clozed Bilingual Reversed, and requires a separate human check for actual template rendering.
 - It rejects missing/extra fields, malformed clozes, more than one deletion, unapproved targets, multiple plausible answers encoded as alternatives, duplicate notes, and inconsistent lifecycle/approval state.
 - The legacy Lesson 15/16 checks remain as regression coverage, not as the extensibility mechanism.
 

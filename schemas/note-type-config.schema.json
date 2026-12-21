@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Anki note-type configuration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "note_types"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "note_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "direction", "field_names", "required_nonempty_fields", "cloze_field"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "direction": {"enum": ["active_recall", "passive_recognition"]},
+          "field_names": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "required_nonempty_fields": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "cloze_field": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

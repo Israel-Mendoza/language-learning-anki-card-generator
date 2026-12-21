@@ -4,19 +4,27 @@ import json
 import sys
 from pathlib import Path
 
+try:
+    from scripts.jsonschema_validation import validate_instance
+except ModuleNotFoundError:
+    from jsonschema_validation import validate_instance
+
 FAMILIARITY_V2 = {"active", "passive", "unknown", "unsure"}
 FAMILIARITY_V3 = FAMILIARITY_V2 | {"not_known"}
 RECOMMENDATIONS = {"active", "passive", "exclude", "review"}
 REVIEW_REASONS = {"verify_source", "assess_familiarity", "verify_register", "evaluate_utility", "verify_frequency", "verify_frame", "resolve_near_synonym"}
 UNIT_TYPES = {"lexeme", "fixed_expression", "verb_complement_frame", "verb_preposition_infinitive_frame", "collocation", "other"}
+ROOT = Path(__file__).resolve().parents[1]
 
 def errors(d):
     out=[]
     if not isinstance(d,dict): return ["top level must be an object"]
     version=d.get("schema_version")
-    if version not in {2,3}: return ["schema_version must be 2 or 3"]
+    if not isinstance(version,int) or version not in {2,3}: return ["schema_version must be 2 or 3"]
     familiarity_values=FAMILIARITY_V2 if version==2 else FAMILIARITY_V3
     direction_values=( {"active","passive","exclude","undetermined"} if version==2 else {"active_recall","passive_recognition","exclude","undetermined"} )
+    schema_path=ROOT/"schemas"/("assessment.schema.json" if version==2 else "assessment-v3.schema.json")
+    out.extend(validate_instance(d, schema_path))
     for k in ("lesson_id","title","language"):
         if not isinstance(d.get(k),str) or not d[k].strip(): out.append(f"{k} must be a non-empty string")
     if not isinstance(d.get("recommendations_approved"),bool): out.append("recommendations_approved must be boolean")

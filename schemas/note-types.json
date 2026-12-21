@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "note_types": [
+    {
+      "name": "Cloze Bilingual",
+      "direction": "active_recall",
+      "field_names": ["Spanish Sentence", "Clozed Sentence", "Pronunciation", "Image", "Notes", "Audio"],
+      "required_nonempty_fields": ["Spanish Sentence", "Clozed Sentence"],
+      "cloze_field": "Clozed Sentence"
+    },
+    {
+      "name": "Clozed Bilingual Reversed",
+      "direction": "passive_recognition",
+      "field_names": ["Original Sentence", "Clozed Sentence - Spanish", "Pronunciation", "Image", "Notes", "Audio"],
+      "required_nonempty_fields": ["Original Sentence", "Clozed Sentence - Spanish"],
+      "cloze_field": "Clozed Sentence - Spanish"
+    }
+  ]
+}

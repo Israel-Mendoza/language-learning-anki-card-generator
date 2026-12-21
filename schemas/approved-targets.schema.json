@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "User-approved Anki target manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "lesson_id", "assessment_file", "approval_status", "approved_by", "approved_at", "targets"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "lesson_id": {"type": "string", "minLength": 1},
+    "assessment_file": {"type": "string", "minLength": 1},
+    "approval_status": {"const": "user_approved"},
+    "approved_by": {"type": "string", "minLength": 1},
+    "approved_at": {"type": "string", "minLength": 1},
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "direction"],
+        "properties": {
+          "target": {"type": "string", "minLength": 1},
+          "direction": {"enum": ["active_recall", "passive_recognition"]}
+        }
+      }
+    }
+  }
+}

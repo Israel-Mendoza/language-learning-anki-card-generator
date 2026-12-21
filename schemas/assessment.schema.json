@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Language learning assessment v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "lesson_id",
+    "title",
+    "language",
+    "source_notes",
+    "recommendations_approved",
+    "counts",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "lesson_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendations_approved": {
+      "type": "boolean"
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "active",
+        "passive",
+        "exclude",
+        "review"
+      ],
+      "properties": {
+        "active": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exclude": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "review": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expression",
+          "learning_unit_type",
+          "grammatical_frame",
+          "familiarity",
+          "source_status",
+          "source_presence",
+          "exercise_evidence",
+          "frequency",
+          "register",
+          "learner_utility",
+          "production_gap",
+          "acquisition_direction",
+          "recommendation",
+          "recommendation_rationale",
+          "recommendation_basis",
+          "review_reasons",
+          "provisional"
+        ],
+        "properties": {
+          "expression": {
+            "type": "string",
+            "minLength": 1
+          },
+          "learning_unit_type": {
+            "enum": [
+              "lexeme",
+              "fixed_expression",
+              "verb_complement_frame",
+              "verb_preposition_infinitive_frame",
+              "collocation",
+              "other"
+            ]
+          },
+          "grammatical_frame": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "familiarity": {
+            "enum": [
+              "active",
+              "passive",
+              "unknown",
+              "unsure"
+            ]
+          },
+          "source_status": {
+            "enum": [
+              "verified",
+              "unverified",
+              "user_reported",
+              "not_applicable"
+            ]
+          },
+          "source_presence": {
+            "enum": [
+              "verified",
+              "unverified",
+              "absent",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "exercise_evidence": {
+            "type": "object",
+            "required": [
+              "status",
+              "citations"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "explicitly_tested",
+                  "lesson_context",
+                  "not_seen",
+                  "unknown"
+                ]
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "source_id",
+                    "location",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "location": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "frequency": {
+            "$ref": "#/$defs/frequency"
+          },
+          "register": {
+            "$ref": "#/$defs/register"
+          },
+          "learner_utility": {
+            "type": "object",
+            "required": [
+              "value",
+              "rationale",
+              "basis"
+            ],
+            "properties": {
+              "value": {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low",
+                  "unknown"
+                ]
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "basis": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "production_gap": {
+            "enum": [
+              "reported",
+              "not_reported",
+              "unknown"
+            ]
+          },
+          "acquisition_direction": {
+            "enum": [
+              "active",
+              "passive",
+              "exclude",
+              "undetermined"
+            ]
+          },
+          "recommendation": {
+            "enum": [
+              "active",
+              "passive",
+              "exclude",
+              "review"
+            ]
+          },
+          "recommendation_rationale": {
+            "type": "string"
+          },
+          "recommendation_basis": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "familiarity",
+                "source_presence",
+                "frequency",
+                "register",
+                "learner_utility",
+                "production_gap",
+                "exercise_evidence"
+              ]
+            }
+          },
+          "review_reasons": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "verify_source",
+                "assess_familiarity",
+                "verify_register",
+                "evaluate_utility",
+                "verify_frequency",
+                "verify_frame",
+                "resolve_near_synonym"
+              ]
+            }
+          },
+          "provisional": {
+            "type": "boolean"
+          },
+          "near_synonyms": {
+            "type": "array"
+          },
+          "alternative_context": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "frequency": {
+      "type": "object",
+      "required": [
+        "value",
+        "rationale",
+        "basis"
+      ],
+      "properties": {
+        "value": {
+          "enum": [
+            "common",
+            "uncommon",
+            "specialized",
+            "unknown"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "corpus",
+            "dictionary",
+            "model_estimate",
+            "source_explicit",
+            "user_reported"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "register": {
+      "type": "object",
+      "required": [
+        "value",
+        "rationale",
+        "basis"
+      ],
+      "properties": {
+        "value": {
+          "enum": [
+            "formal",
+            "informal",
+            "vulgar",
+            "neutral",
+            "unknown"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "corpus",
+            "dictionary",
+            "model_estimate",
+            "source_explicit",
+            "user_reported"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

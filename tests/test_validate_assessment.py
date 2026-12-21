@@ -5,6 +5,9 @@ spec=importlib.util.spec_from_file_location('validator',p); v=importlib.util.mod
 def base():
  return {'schema_version':2,'lesson_id':'x','title':'x','language':'French','source_notes':[],'recommendations_approved':False,'counts':{'active':0,'passive':0,'exclude':0,'review':1},'entries':[{'expression':'décider de','learning_unit_type':'verb_preposition_infinitive_frame','grammatical_frame':'décider de + infinitif','familiarity':'unknown','source_status':'unverified','source_presence':'unverified','exercise_evidence':{'status':'unknown','citations':[]},'frequency':{'value':'unknown','rationale':'','basis':'model_estimate'},'register':{'value':'unknown','rationale':'','basis':'model_estimate'},'learner_utility':{'value':'unknown','rationale':'TBD','basis':'not assessed'},'production_gap':'unknown','acquisition_direction':'undetermined','recommendation':'review','recommendation_rationale':'Pending checks','recommendation_basis':[],'review_reasons':['verify_source','assess_familiarity'],'provisional':True}]}
 class ValidationTests(unittest.TestCase):
+ def test_assessment_errors_include_standard_json_schema_failures(self):
+  d=base(); d['source_notes']='should be an array'
+  self.assertTrue(any('assessment.schema.json' in x for x in v.errors(d)))
  def test_v3_schema_declares_distinct_familiarity_and_direction(self):
   import json
   schema=json.loads((p.parents[1]/'schemas/assessment-v3.schema.json').read_text(encoding='utf8'))
