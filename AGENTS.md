@@ -7,3 +7,5 @@ This project performs lesson analysis and structured vocabulary assessment. Afte
 Use progressive disclosure: consult the shared pipeline skill, then the selected language/method skills and only relevant references. Validate assessments with `python3 scripts/validate_assessment.py <file>`. Validate legacy note drafts with `python3 scripts/validate_anki_notes.py <file>`; generic schema-v2 drafts use their approved-target manifest and note-type config references (or the matching CLI overrides).
 
 Create a local lesson manifest with `python3 scripts/workflow_state.py init <manifest-path> --lesson-id ... --title ... --language ... --method ...`; inspect saved stages with `python3 scripts/workflow_state.py status <manifest-path>`. Workflow code should use `scripts.workflow_state` helpers to persist learner answers, source hashes, stage dependencies, and new artifact versions.
+
+Validate evidence-linked extraction JSON with `python3 scripts/validate_extraction.py <file>`; its inventory reference is relative to the extraction file unless `--inventory` is supplied.

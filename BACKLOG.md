@@ -129,6 +129,7 @@ LLAP-07 Learner diagnostic ─────────────────�
 - Model-generated candidates, glosses, and contexts are labeled separately and never represented as textbook evidence.
 
 **Dependencies:** LLAP-03, LLAP-05.
+**Implementation note:** Added a dedicated extraction schema and validator that checks citation membership/page agreement against the inspected inventory, distinguishes page presence from exercise evidence, requires inspected exercise citations for `explicitly_tested`, and stores model suggestions separately. It does not transcribe pages; an agent or vision stage supplies observed text and location, which still need source review.
 
 ### LLAP-07 — Provide a quick, resumable per-unit learner diagnostic
 
