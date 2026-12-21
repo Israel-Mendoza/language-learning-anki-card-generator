@@ -2,6 +2,8 @@
 
 New lesson assessments use schema v3 (`schemas/assessment-v3.schema.json`) and a Markdown companion. Existing schema-v2 artifacts remain valid against `schemas/assessment.schema.json` and are preserved as-is. Keep evidence and recommendations auditable.
 
+Generate a deterministic Markdown companion from a validated JSON assessment with `python3 scripts/render_assessment.py path/to/assessment.json`. The command refuses to overwrite an existing Markdown file; use `--output` with a fresh versioned path when needed. Target approvals remain separate in the approved-target manifest. Assessment JSON stays provisional and is not edited when a learner approves selected target-direction pairs.
+
 At minimum, include lesson id/title/language, source notes, and candidate entries. Each entry records expression, category, user familiarity, frequency estimate, register estimate, exercise relevance, recommendation, confidence, and rationale. Use `unknown` where the evidence is missing. Source notes distinguish user-provided material, direct lesson evidence, and prior assistant extraction. Mark every unapproved recommendation provisional.
 
 Allowed values:

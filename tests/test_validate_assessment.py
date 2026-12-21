@@ -37,4 +37,13 @@ class ValidationTests(unittest.TestCase):
   d=base(); d['entries'][0]['grammatical_frame']=None; self.assertTrue(any('grammatical_frame required' in x for x in v.errors(d)))
  def test_model_estimate_requires_rationale(self):
   d=base(); d['entries'][0]['frequency']['value']='common'; self.assertTrue(any('.frequency estimate requires' in x for x in v.errors(d)))
+ def test_v3_recommendation_cannot_be_marked_approved_in_place(self):
+  d=base(); d['schema_version']=3; d['recommendations_approved']=True
+  self.assertTrue(any('approved-target manifest' in x for x in v.errors(d)))
+ def test_v3_multiple_active_near_synonyms_need_distinct_contexts(self):
+  d=base(); d['schema_version']=3; e=d['entries'][0]; e.update(recommendation='active',acquisition_direction='active_recall',provisional=True,near_synonyms=['prendre conscience de']); d['counts']={'active':1,'passive':0,'exclude':0,'review':0}
+  other=copy.deepcopy(e); other.update(expression='prendre conscience de',near_synonyms=['décider de']); d['entries'].append(other); d['counts']['active']=2
+  self.assertTrue(any('distinct non-empty alternative_context' in x for x in v.errors(d)))
+  e['alternative_context']='Elle constate enfin son erreur.'; other['alternative_context']='Il comprend soudain pourquoi ils sont partis.'
+  self.assertEqual(v.errors(d),[])
 if __name__=='__main__': unittest.main()

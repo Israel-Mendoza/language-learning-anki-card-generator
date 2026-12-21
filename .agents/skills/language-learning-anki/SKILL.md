@@ -55,7 +55,7 @@ Keep two concepts separate:
 - **Familiarity:** what the learner reports knowing (`active`, `passive`, `not_known`, `unsure`, `unknown`).
 - **Acquisition direction:** what the agent recommends studying (`active_recall`, `passive_recognition`, `exclude`, or `review`).
 
-The learner's familiarity does not mechanically dictate the recommendation. The learner approves the target set and the direction before drafting. A recommendation or a general assessment approval is not target approval unless the action clearly includes those targets.
+The learner's familiarity does not mechanically dictate the recommendation. The learner approves the target set and the direction before drafting. A recommendation or a general assessment approval is not target approval unless the action clearly includes those targets. Keep assessment recommendations provisional and render the Markdown companion from validated JSON with `scripts/render_assessment.py`; record target-direction approvals separately in an approved-target manifest.
 
 ## Note drafting
 

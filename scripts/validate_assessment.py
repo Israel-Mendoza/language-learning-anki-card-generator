@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Validate assessment JSON (standard library only); v1 is audit-only legacy mode."""
+"""Validate v2/v3 assessment JSON with JSON Schema and cross-field rules."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -28,6 +29,8 @@ def errors(d):
     for k in ("lesson_id","title","language"):
         if not isinstance(d.get(k),str) or not d[k].strip(): out.append(f"{k} must be a non-empty string")
     if not isinstance(d.get("recommendations_approved"),bool): out.append("recommendations_approved must be boolean")
+    elif d.get("recommendations_approved"):
+        out.append("recommendations_approved must remain false; explicit target-direction approval belongs in an approved-target manifest")
     if not isinstance(d.get("entries"),list): return out+["entries must be an array"]
     seen=set()
     for i,e in enumerate(d["entries"]):
@@ -65,12 +68,60 @@ def errors(d):
         elif not isinstance(e.get("recommendation_rationale"),str) or not e["recommendation_rationale"].strip(): out.append(f"{p}: active/passive/exclude requires rationale")
         if ev.get("status")=="explicitly_tested" and e.get("recommendation") in {"active","passive"} and e.get("recommendation_basis")==["exercise_evidence"]: out.append(f"{p}: exercise evidence cannot be sole recommendation basis")
         if e.get("source_status")=="unverified" and e.get("source_presence")=="verified": out.append(f"{p}: unverified candidate cannot claim verified source presence")
+        if version==3 and d.get("recommendations_approved") is False and e.get("provisional") is not True: out.append(f"{p}: recommendation must remain provisional until target-direction approval")
+    if version==3:
+        out.extend(_contrast_group_errors(d["entries"]))
     counts=d.get("counts")
     if not isinstance(counts,dict): out.append("counts object is required")
     else:
         actual={r:sum(e.get("recommendation")==r for e in d["entries"] if isinstance(e,dict)) for r in RECOMMENDATIONS}
         if counts!=actual: out.append(f"counts mismatch: expected {actual}, got {counts}")
     return out
+
+def _norm(value):
+    return " ".join(re.findall(r"[^\W_]+", value.casefold(), flags=re.UNICODE))
+
+def _contrast_group_errors(entries):
+    """Reject multiple active recommendations in an inferred near-synonym group without distinct contexts."""
+    adjacency = {}
+    by_key = {}
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict) or not isinstance(entry.get("expression"), str):
+            continue
+        key = _norm(entry["expression"])
+        by_key.setdefault(key, []).append(index)
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            continue
+        own = _norm(entry.get("expression", ""))
+        for synonym in entry.get("near_synonyms", []) if isinstance(entry.get("near_synonyms", []), list) else []:
+            if not isinstance(synonym, str):
+                continue
+            other = _norm(synonym)
+            if other and other != own and other in by_key:
+                adjacency.setdefault(index, set()).update(by_key[other])
+                for peer in by_key[other]:
+                    adjacency.setdefault(peer, set()).add(index)
+    errors = []
+    seen = set()
+    for start in adjacency:
+        if start in seen:
+            continue
+        stack, group = [start], set()
+        while stack:
+            node = stack.pop()
+            if node in group:
+                continue
+            group.add(node); seen.add(node)
+            stack.extend(adjacency.get(node, ()))
+        active = [i for i in group if entries[i].get("recommendation") == "active" and entries[i].get("acquisition_direction") == "active_recall"]
+        if len(active) < 2:
+            continue
+        contexts = [entries[i].get("alternative_context") for i in active]
+        if any(not isinstance(context, str) or not context.strip() for context in contexts) or len({_norm(context) for context in contexts if isinstance(context, str)}) != len(active):
+            expressions = ", ".join(entries[i].get("expression", "?") for i in active)
+            errors.append(f"near-synonym active targets ({expressions}) require distinct non-empty alternative_context values")
+    return errors
 
 def main():
     if len(sys.argv)<2 or len(sys.argv)>3: print("usage: python3 scripts/validate_assessment.py <file> [--legacy]",file=sys.stderr); return 2

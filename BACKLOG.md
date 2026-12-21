@@ -163,6 +163,7 @@ LLAP-07 Learner diagnostic ─────────────────�
 - Recommendations remain provisional until explicit learner approval of target(s) and direction(s).
 
 **Dependencies:** LLAP-02, LLAP-03, LLAP-06, LLAP-07.
+**Implementation note:** Assessment validation now rejects blanket approval and non-provisional recommendations, checks near-synonym active targets for distinct contexts, and deterministic Markdown output is rendered from validated JSON with matching counts. Per-target approvals remain separate in the existing approved-target manifest contract. Linguistic truth and the quality of the rationale still require review.
 
 ---
 
