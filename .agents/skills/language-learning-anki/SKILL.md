@@ -92,6 +92,7 @@ For every target-language skill, check grammatical frame, argument structure, pr
 - For exact existing note names/field order, use `references/anki-note-types.md`.
 - For local manifest and stage versioning mechanics, use `references/workflow-state.md`.
 - For image inventory and sequence/duplicate flags, use `references/source-inventory.md`.
+- For publisher conventions, inspect the selected method skill's `publisher` metadata. If it is CLE International, use `references/cle-international-markers.md`; carry that reference into any future CLE International method skill.
 - For candidate evidence and extraction validation, use `references/extraction-contract.md`.
 - For CLI command examples and approval/review boundaries, use `references/cli-workflow.md`.
 - For new assessment JSON use `schemas/assessment-v3.schema.json`; preserve legacy v2 JSON against `schemas/assessment.schema.json`. Read `references/output-contract.md` and `references/migration-v2.md` for version-specific requirements.

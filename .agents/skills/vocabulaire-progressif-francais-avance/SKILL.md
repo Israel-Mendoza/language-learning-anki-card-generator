@@ -1,6 +1,7 @@
 ---
 name: vocabulaire-progressif-francais-avance
 description: Inspect and extract French vocabulary learning units from Vocabulaire Progressif du français – Avancé pages and exercises. Pair with the shared pipeline and French language skill.
+publisher: CLE International
 ---
 
 # Vocabulaire Progressif du français – Avancé
@@ -15,6 +16,8 @@ Use this method skill with `language-learning-anki` and `french-language`. It pr
 - The repository's Lesson 15 fixture shows thematic sections and bolded expressions on one page and choice, true/false, and sentence-explanation exercises on the next. Treat this as an observed example, not a universal page template.
 
 ## Extract conservatively
+
+- Apply the learner-provided CLE International convention: a trailing `*` marks that expression as colloquial. Preserve the marker in source evidence, record register as `informal` with `basis: source_explicit` (not a model estimate), and omit the editorial `*` from the lexical answer. If starred and unstarred alternatives are grouped on one line, keep register per expression or split them before assigning one register; do not apply the marker to the entire group. See the shared `references/cle-international-markers.md`.
 
 - Capture French expressions and constructions printed on the supplied pages, including exact accents, pronominal forms, and complements. Record printed glosses separately from any agent-generated gloss.
 - Capture useful sentence patterns only when the page supports them and the unit has independent learning value.

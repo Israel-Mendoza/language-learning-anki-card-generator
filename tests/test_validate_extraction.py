@@ -78,6 +78,13 @@ class ExtractionValidationTests(unittest.TestCase):
         schema = json.loads((ROOT / "schemas" / "lesson-extraction.schema.json").read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
 
+    def test_editorial_asterisk_is_structured_only_when_visible_in_citation(self):
+        data = extraction()
+        data["candidates"][0]["editorial_markers"] = [{"marker": "*", "interpretation": "colloquial", "provenance": "learner_provided_publisher_convention"}]
+        self.assertTrue(any("asterisk marker is not present" in error for error in validate(data, inventory())))
+        data["candidates"][0]["citations"][0]["observed_text"] = "C'est génial*."
+        self.assertEqual(validate(data, inventory()), [])
+
 
 if __name__ == "__main__":
     unittest.main()

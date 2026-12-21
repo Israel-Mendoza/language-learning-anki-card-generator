@@ -241,7 +241,9 @@ def run(args: argparse.Namespace) -> int:
     manifest["sources"] = []
     for entry in inventory["sources"]:
         record = register_source(manifest, Path(entry["path"]), entry["source_id"])
-        record.update({key: entry[key] for key in ("filename", "dimensions_px", "printed_page", "printed_page_status", "flags")})
+        record.update({key: entry[key] for key in ("filename", "dimensions_px", "printed_page", "printed_page_status", "inspection_status", "flags")})
+        if "inspection_notes" in entry:
+            record["inspection_notes"] = entry["inspection_notes"]
     manifest["pending_questions"] = [q for q in manifest.get("pending_questions", []) if q.get("origin") != "inventory"]
     manifest["pending_questions"].extend(blocking_questions(inventory))
     record_stage(manifest, "inventory", inventory_path, {entry["source_id"]: entry["sha256"] for entry in inventory["sources"]}, config_version="inventory-v1")

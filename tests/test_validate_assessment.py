@@ -37,6 +37,9 @@ class ValidationTests(unittest.TestCase):
   d=base(); d['entries'][0]['grammatical_frame']=None; self.assertTrue(any('grammatical_frame required' in x for x in v.errors(d)))
  def test_model_estimate_requires_rationale(self):
   d=base(); d['entries'][0]['frequency']['value']='common'; self.assertTrue(any('.frequency estimate requires' in x for x in v.errors(d)))
+ def test_colloquial_marker_can_be_recorded_as_informal_source_evidence(self):
+  d=base(); e=d['entries'][0]; e['register']={'value':'informal','rationale':'The visible CLE International asterisk marks colloquial usage under the learner-provided publisher convention.','basis':'source_explicit'}
+  self.assertEqual(v.errors(d),[])
  def test_v3_recommendation_cannot_be_marked_approved_in_place(self):
   d=base(); d['schema_version']=3; d['recommendations_approved']=True
   self.assertTrue(any('approved-target manifest' in x for x in v.errors(d)))

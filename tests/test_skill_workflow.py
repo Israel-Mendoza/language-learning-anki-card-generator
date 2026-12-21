@@ -72,6 +72,15 @@ class SkillBundleTests(unittest.TestCase):
         self.assertIn("not a universal page template", method)
         self.assertIn("explicitly_tested", method)
 
+    def test_cle_asterisk_is_a_known_colloquial_register_marker(self):
+        method = read(METHOD).lower()
+        convention = read(ROOT / ".agents/skills/language-learning-anki/references/cle-international-markers.md").lower()
+        self.assertIn("trailing `*` marks that expression as colloquial", method)
+        self.assertIn("publisher: cle international", method)
+        self.assertIn("do not ask the learner to decode the marker again", convention)
+        self.assertIn("does **not** by itself mean vulgar", convention)
+        self.assertIn("do not apply the marker to the entire group", method)
+
     def test_method_skill_does_not_treat_fixture_as_fresh_evidence(self):
         body = read(METHOD).lower()
         self.assertIn("regression context only", body)

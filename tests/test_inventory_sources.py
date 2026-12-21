@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.inventory_sources import apply_visual_inspection, blocking_questions, build_inventory, collect_paths, image_dimensions, write_new_version
+from scripts.inventory_sources import apply_visual_inspection, blocking_questions, build_inventory, collect_paths, image_dimensions, run, write_new_version
 from scripts.workflow_state import load_manifest, new_manifest, save_manifest
 
 
@@ -112,6 +112,26 @@ class SourceInventoryTests(unittest.TestCase):
             register_source(manifest, original)
             register_source(manifest, copy)
             self.assertEqual(len(manifest["sources"]), 2)
+
+    def test_inventory_command_copies_visual_inspection_status_into_manifest(self):
+        import argparse
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            image = root / "page-1.png"
+            write_png_header(image, 10, 10)
+            manifest_path = root / "manifest.json"
+            save_manifest(manifest_path, new_manifest("x", "x", "French", "book"))
+            inventory = build_inventory([image])
+            inspection_path = root / "inspection.json"
+            inspection_path.write_text(json.dumps({"observations": [{"source_id": inventory["sources"][0]["source_id"], "printed_page": 3, "printed_page_status": "visible", "readability": "readable", "notes": "clear"}]}), encoding="utf-8")
+            args = argparse.Namespace(manifest=str(manifest_path), sources=[str(image)], output_dir=str(root / "inventories"), inspection_json=str(inspection_path))
+            with patch("builtins.print"):
+                run(args)
+            saved = load_manifest(manifest_path)
+            self.assertEqual(saved["sources"][0]["inspection_status"], "inspected")
+            self.assertEqual(saved["sources"][0]["inspection_notes"], "clear")
 
 
 if __name__ == "__main__":

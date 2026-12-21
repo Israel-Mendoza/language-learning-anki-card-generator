@@ -39,6 +39,12 @@ def validate(data: Any, inventory: Any) -> list[str]:
         citations = candidate.get("citations", [])
         if not isinstance(citations, list):
             continue
+        markers = candidate.get("editorial_markers", [])
+        if isinstance(markers, list):
+            observed_text = " ".join(cite.get("observed_text", "") for cite in citations if isinstance(cite, dict))
+            for marker_index, marker in enumerate(markers):
+                if isinstance(marker, dict) and marker.get("marker") == "*" and "*" not in observed_text:
+                    errors.append(f"{prefix}.editorial_markers[{marker_index}]: asterisk marker is not present in cited source text")
         if candidate.get("source_presence") == "verified" and not citations:
             errors.append(f"{prefix}: verified source presence requires a citation")
         for cite_index, citation in enumerate(citations):
