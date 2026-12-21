@@ -87,17 +87,22 @@ def save_manifest(path: Path, data: dict[str, Any]) -> None:
 
 def register_source(manifest: dict[str, Any], path: Path, source_id: str | None = None) -> dict[str, Any]:
     absolute = path.resolve()
+    content_hash = sha256_file(absolute)
     record = {
-        "source_id": source_id or f"src-{sha256_file(absolute)[:12]}",
+        "source_id": source_id or "src-" + hashlib.sha256((str(absolute) + content_hash).encode("utf-8")).hexdigest()[:12],
         "path": str(absolute),
-        "sha256": sha256_file(absolute),
+        "sha256": content_hash,
         "size_bytes": absolute.stat().st_size,
         "media_type": absolute.suffix.lower().lstrip("."),
         "inspection_status": "pending",
     }
     manifest.setdefault("sources", [])
-    manifest["sources"] = [item for item in manifest["sources"] if item.get("source_id") != record["source_id"]]
-    manifest["sources"].append(record)
+    for index, existing in enumerate(manifest["sources"]):
+        if existing.get("source_id") == record["source_id"]:
+            manifest["sources"][index] = record
+            break
+    else:
+        manifest["sources"].append(record)
     return record
 
 
@@ -161,6 +166,8 @@ def invalidation_reasons(manifest: dict[str, Any], stage: str, current_dependenc
 
 
 def next_action(manifest: dict[str, Any], current_dependencies: dict[str, dict[str, str]] | None = None) -> str:
+    if any(question.get("blocking") for question in manifest.get("pending_questions", [])):
+        return "resolve_questions"
     current_dependencies = current_dependencies or {}
     for stage in STAGE_ORDER:
         if stage_status(manifest, stage, current_dependencies.get(stage, manifest.get("stages", {}).get(stage, {}).get("dependencies", {}))) != "reusable":

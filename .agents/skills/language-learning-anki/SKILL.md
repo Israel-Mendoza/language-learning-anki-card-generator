@@ -23,7 +23,7 @@ Before sending lesson images, extracted text, or learner data to an external mod
 
 ## Evidence and extraction
 
-- Inventory all supplied sources before assessment. Record stable source IDs, type, page/order when inspectable, and verification/readability status.
+- Inventory all supplied sources before assessment with `scripts/inventory_sources.py`; record stable source IDs, type, page/order when inspectable, and verification/readability status. Treat filename sequence findings as hints and printed-page numbers as unknown until visually inspected.
 - Inspect every supplied page before extracting. Record missing, cut-off, blurred, or unreadable material as a gap. Never reconstruct, substitute, or search for absent pages as if they were supplied evidence.
 - Extract only learning units supported by inspectable source content and record page/section/exercise/item citations. Separate page-supported items from model-suggested supplements, glosses, and generated contexts.
 - Distinguish lesson presence, exercise context, and explicit exercise testing. `explicitly_tested` requires a citation containing source ID, precise location, and observed evidence. Bold/highlighted/listed content alone is not proof that an item was tested. Do not invent answer keys.
@@ -86,6 +86,7 @@ For every target-language skill, check grammatical frame, argument structure, pr
 - For per-item diagnostic layout and response meanings, use `references/diagnostic-template.md`.
 - For exact existing note names/field order, use `references/anki-note-types.md`.
 - For local manifest and stage versioning mechanics, use `references/workflow-state.md`.
+- For image inventory and sequence/duplicate flags, use `references/source-inventory.md`.
 - For new assessment JSON use `schemas/assessment-v3.schema.json`; preserve legacy v2 JSON against `schemas/assessment.schema.json`. Read `references/output-contract.md` and `references/migration-v2.md` for version-specific requirements.
 - For the historical Lesson 15 familiarity sample, use `references/lesson-15-benchmark.md`; treat it as a benchmark, not fresh source evidence.
 - For v1 legacy limitations, use `references/migration-v2.md`.

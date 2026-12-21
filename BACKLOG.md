@@ -113,6 +113,7 @@ LLAP-07 Learner diagnostic ─────────────────�
 
 **Dependencies:** LLAP-04.  
 **Out of scope:** Broad PDF/document support until image intake is reliable.
+**Implementation note:** Deterministic image inventory fingerprints supported image files, records metadata, preserves distinct duplicate files, reports filename sequence hints, and writes versioned validated inventory artifacts. A visual inspection record captures printed page numbers and readability separately, reports out-of-order pages, and creates blocking pending questions only for possible filename gaps or unreadable/uncertain pages. Validated with a fresh two-page lesson sample; source order/page details were captured without extracting lesson content.
 
 ### LLAP-06 — Capture page-supported candidates with resolvable evidence
 

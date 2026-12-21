@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://language-learning-anki.local/schemas/source-inventory.schema.json",
+  "title": "Lesson image source inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["inventory_version", "source_count", "sources"],
+  "properties": {
+    "inventory_version": {"const": 1},
+    "source_count": {"type": "integer", "minimum": 1},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "path", "filename", "sha256", "size_bytes", "media_type", "dimensions_px", "printed_page", "printed_page_status", "inspection_status", "flags"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "filename": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "size_bytes": {"type": "integer", "minimum": 0},
+          "media_type": {"enum": ["png", "jpg", "jpeg", "webp", "bmp", "tif", "tiff", "gif"]},
+          "dimensions_px": {"oneOf": [{"type": "null"}, {"type": "array", "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "minItems": 2, "maxItems": 2}]},
+          "printed_page": {"type": ["integer", "string", "null"]},
+          "printed_page_status": {"enum": ["not_inspected", "visible", "not_visible", "uncertain"]},
+          "inspection_status": {"enum": ["pending", "inspected", "unreadable", "needs_review"]},
+          "inspection_notes": {"type": "string"},
+          "flags": {"type": "array", "items": {"type": "object", "required": ["type"], "properties": {"type": {"enum": ["exact_duplicate", "possible_sequence_gap", "filename_order_mismatch", "dimensions_unavailable", "page_order_mismatch", "readability_issue", "blurred", "cut_off"]}, "duplicate_of": {"type": "string"}, "missing_sequence_numbers": {"type": "array", "items": {"type": "integer"}}, "message": {"type": "string"}}}}
+        }
+      }
+    }
+  }
+}
