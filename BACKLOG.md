@@ -219,6 +219,7 @@ LLAP-07 Learner diagnostic ─────────────────�
 
 **Dependencies:** LLAP-01 through LLAP-10.  
 **Note:** Use a newly supplied/authorized lesson for end-to-end evaluation; do not reprocess Lessons 15/16 as part of this story.
+**Implementation note:** A no-provider end-to-end integration test now simulates source inventory, extraction, interruption/resume, diagnostic answers, assessment, approval, active/passive draft assembly, card review, and final batch approval using synthetic data. It proves deterministic plumbing only; a real lesson still needs visual/linguistic review and explicit learner decisions before the MVP release gate can pass.
 
 ---
 
