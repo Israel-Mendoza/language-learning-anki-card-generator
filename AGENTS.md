@@ -9,3 +9,5 @@ Use progressive disclosure: consult the shared pipeline skill, then the selected
 Create a local lesson manifest with `python3 scripts/workflow_state.py init <manifest-path> --lesson-id ... --title ... --language ... --method ...`; inspect saved stages with `python3 scripts/workflow_state.py status <manifest-path>`. Workflow code should use `scripts.workflow_state` helpers to persist learner answers, source hashes, stage dependencies, and new artifact versions.
 
 Validate evidence-linked extraction JSON with `python3 scripts/validate_extraction.py <file>`; its inventory reference is relative to the extraction file unless `--inventory` is supplied.
+
+Prepare a short unresolved familiarity batch with `scripts.diagnostic.prepare_batch(extraction, manifest, batch_size=8)` and save one response per unit with `scripts.diagnostic.record_diagnostic_answer(...)`. Explicit saved answers are skipped on resume; corrections remain in `answer_history`.

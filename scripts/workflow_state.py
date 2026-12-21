@@ -65,6 +65,7 @@ def new_manifest(lesson_id: str, title: str, language: str, method: str) -> dict
         "stages": {},
         "pending_questions": [],
         "learner_answers": [],
+        "answer_history": [],
         "target_decisions": [],
         "drafts": [],
         "validation_results": [],
@@ -107,10 +108,12 @@ def register_source(manifest: dict[str, Any], path: Path, source_id: str | None 
 
 
 def record_answer(manifest: dict[str, Any], unit_id: str, response: Any, provenance: str = "learner") -> None:
+    record = {"unit_id": unit_id, "response": copy.deepcopy(response), "provenance": provenance,
+              "recorded_at": datetime.now(timezone.utc).isoformat()}
+    manifest.setdefault("answer_history", []).append(copy.deepcopy(record))
     answers = manifest.setdefault("learner_answers", [])
     answers[:] = [item for item in answers if item.get("unit_id") != unit_id]
-    answers.append({"unit_id": unit_id, "response": response, "provenance": provenance,
-                    "recorded_at": datetime.now(timezone.utc).isoformat()})
+    answers.append(record)
     manifest["pending_questions"] = [q for q in manifest.get("pending_questions", []) if q.get("unit_id") != unit_id]
 
 

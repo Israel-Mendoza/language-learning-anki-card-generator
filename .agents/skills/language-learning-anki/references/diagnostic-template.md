@@ -36,3 +36,7 @@ If cognate assistance would alter the assessment, ask whether recognition is par
 - Do not infer familiarity from exercise performance.
 - Only page-supported units belong in the primary diagnostic. Keep any model-suggested extras separately labeled and optional.
 - New assessment JSON uses schema v3, which supports `not_known` separately from `unknown`. Existing schema-v2 artifacts do not support it and must not be rewritten or have `not_known` collapsed into `unknown`.
+
+## Workflow helper
+
+`scripts/diagnostic.py` builds the next short batch from extraction candidates and saved learner answers. It persists one pending question per unanswered unit, includes the exact source location on each row, and skips every unit with an explicit saved response. `record_diagnostic_answer` accepts one unit ID and one familiarity value; optional correction/comment and the separate `cognate_assisted` flag are saved with it. Corrections append to `answer_history` while `learner_answers` retains the latest response for resume. Choosing `unknown` or `unsure` counts as a response and is not repeatedly asked in the same workflow.

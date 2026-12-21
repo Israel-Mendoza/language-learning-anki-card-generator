@@ -33,6 +33,7 @@ Before sending lesson images, extracted text, or learner data to an external mod
 ## Learner diagnostic
 
 After extracting and checking exercise evidence, ask about familiarity before finalizing the acquisition decision. Use `references/diagnostic-template.md`.
+Use `scripts.diagnostic.prepare_batch` to skip items with saved learner answers and keep unresolved questions in short, resumable batches. Record answers through `scripts.diagnostic.record_diagnostic_answer`, one unit at a time.
 
 - Use quick per-learning-unit choices: `active` (can produce), `passive` (recognizes/understands), `not_known` (explicitly does not know it), `unsure`, or blank/`unknown` (not assessed).
 - Ask only for items whose familiarity is not reliably established by the learner's own saved answers or current response. Make answers easy to give in a compact list or toggle-style interface; do not demand comments for every item. If many candidates need answers, present them in short batches rather than silently dropping unresolved items.

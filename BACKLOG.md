@@ -146,6 +146,7 @@ LLAP-07 Learner diagnostic ─────────────────�
 - Exercise performance, nationality, native language, or model confidence never creates a learner familiarity answer.
 
 **Dependencies:** LLAP-02, LLAP-04, LLAP-06.
+**Implementation note:** Added deterministic short-batch preparation, saved-answer skipping, one-unit response validation, optional correction/comment/cognate qualifier storage, and answer history that preserves corrected responses. The persisted question queue is per unit; the full conversational/CLI interaction remains LLAP-10.
 
 ### LLAP-08 — Assemble auditable assessment and target-direction decisions
 
