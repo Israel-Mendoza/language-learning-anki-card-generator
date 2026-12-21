@@ -187,6 +187,21 @@
           "register": {
             "$ref": "#/$defs/register"
           },
+          "register_annotations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["form", "value", "basis", "rationale"],
+              "properties": {
+                "form": {"type": "string", "minLength": 1},
+                "value": {"enum": ["formal", "informal", "vulgar", "neutral", "unknown"]},
+                "basis": {"enum": ["corpus", "dictionary", "model_estimate", "source_explicit", "user_reported", "unknown"]},
+                "rationale": {"type": "string", "minLength": 1},
+                "marker": {"type": "string"}
+              }
+            }
+          },
           "learner_utility": {
             "type": "object",
             "required": [

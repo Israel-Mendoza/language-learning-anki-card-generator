@@ -40,6 +40,12 @@ class ValidationTests(unittest.TestCase):
  def test_colloquial_marker_can_be_recorded_as_informal_source_evidence(self):
   d=base(); e=d['entries'][0]; e['register']={'value':'informal','rationale':'The visible CLE International asterisk marks colloquial usage under the learner-provided publisher convention.','basis':'source_explicit'}
   self.assertEqual(v.errors(d),[])
+ def test_register_annotations_require_asterisk_to_be_informal_source_explicit(self):
+  d=base(); d['schema_version']=3; e=d['entries'][0]
+  e['register_annotations']=[{'form':'génial*','value':'informal','basis':'source_explicit','rationale':'CLE asterisk convention.','marker':'*'},{'form':'extraordinaire','value':'unknown','basis':'unknown','rationale':'No marker; do not infer neutral.'}]
+  self.assertEqual(v.errors(d),[])
+  e['register_annotations'][0]['value']='unknown'
+  self.assertTrue(any('CLE asterisk must be recorded' in x for x in v.errors(d)))
  def test_v3_recommendation_cannot_be_marked_approved_in_place(self):
   d=base(); d['schema_version']=3; d['recommendations_approved']=True
   self.assertTrue(any('approved-target manifest' in x for x in v.errors(d)))

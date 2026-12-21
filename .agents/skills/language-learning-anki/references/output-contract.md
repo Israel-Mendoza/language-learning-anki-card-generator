@@ -15,6 +15,8 @@ Allowed values:
 - recommendation: `active`, `passive`, `exclude`, `review`
 - confidence: `low`, `medium`, `high`
 
+When a CLE International asterisked entry contains multiple forms, schema v3 supports a `register_annotations` array so each marked form can be recorded as informal/source-explicit without assigning that register to unmarked alternatives. Use `scripts/apply_cle_register_convention.py` to create a corrected, new assessment version; do not edit an existing assessment or carry approval to that new version implicitly.
+
 ## Note-draft contracts
 
 - Existing schema-v1 lesson draft artifacts remain on the legacy validator path and are not migrated in place.

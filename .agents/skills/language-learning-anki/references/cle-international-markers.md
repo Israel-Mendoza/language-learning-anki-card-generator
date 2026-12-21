@@ -13,3 +13,5 @@
 ## Lesson 14 audit observation
 
 The saved Lesson 14 assessment records several starred forms as `unknown` or `informal` with `basis: model_estimate` and says the asterisk meaning is unconfirmed. That rationale conflicts with the convention above. It also groups marked and unmarked alternatives in entries such as `extraordinaire / génial* / super*`, `un échec / un four*`, and `ça m'ennuie / ça m'embête*`. Preserve the existing approved draft and assessment artifacts as historical versions; apply the correction to future extraction/assessment runs or a separately versioned assessment if the learner requests that update.
+
+For an existing schema-v3 assessment, `scripts/apply_cle_register_convention.py <assessment.json> --output-dir <new-version-directory>` writes a new JSON/Markdown assessment pair without overwriting the original. It annotates each slash-separated form independently and leaves recommendation counts and target decisions unchanged. Existing target approvals remain linked to their original assessment; any future card drafting from the corrected assessment still needs an explicit matching approved-target manifest.

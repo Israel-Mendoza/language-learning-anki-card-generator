@@ -20,16 +20,17 @@ def esc(value: object) -> str:
 def render(data: dict) -> str:
     counts = data["counts"]
     status = "Recommendations remain provisional pending explicit target-direction approval." if not data["recommendations_approved"] else ""
-    lines = [f"# {data['title']}", "", f"- Lesson ID: `{data['lesson_id']}`", f"- Language: {data['language']}", f"- Schema: v{data['schema_version']}", f"- {status}", "", "## Recommendation counts", "", "| Active | Passive | Exclude | Review | Total |", "|---:|---:|---:|---:|---:|", f"| {counts['active']} | {counts['passive']} | {counts['exclude']} | {counts['review']} | {len(data['entries'])} |", "", "## Learning units", "", "| # | Unit / construction | Familiarity | Source | Exercise | Frequency | Register | Direction | Recommendation | Rationale |", "|---:|---|---|---|---|---|---|---|---|---|"]
+    lines = [f"# {data['title']}", "", f"- Lesson ID: `{data['lesson_id']}`", f"- Language: {data['language']}", f"- Schema: v{data['schema_version']}", f"- {status}", "", "## Recommendation counts", "", "| Active | Passive | Exclude | Review | Total |", "|---:|---:|---:|---:|---:|", f"| {counts['active']} | {counts['passive']} | {counts['exclude']} | {counts['review']} | {len(data['entries'])} |", "", "## Learning units", "", "| # | Unit / construction | Familiarity | Source | Exercise | Frequency | Register | Register by form | Direction | Recommendation | Rationale |", "|---:|---|---|---|---|---|---|---|---|---|---|"]
     for index, entry in enumerate(data["entries"], start=1):
         citations = entry.get("exercise_evidence", {}).get("citations", [])
         source = "; ".join(f"{cite.get('source_id')} {cite.get('location')}" for cite in citations) or "—"
         unit = entry["expression"]
         if entry.get("grammatical_frame"):
             unit += " — " + entry["grammatical_frame"]
+        register_details = "; ".join(f"{item['form']}: {item['value']}" for item in entry.get("register_annotations", [])) or "—"
         lines.append("| " + " | ".join(esc(value) for value in (
             index, unit, entry["familiarity"], source, entry["exercise_evidence"]["status"],
-            entry["frequency"]["value"], entry["register"]["value"], entry["acquisition_direction"],
+            entry["frequency"]["value"], entry["register"]["value"], register_details, entry["acquisition_direction"],
             entry["recommendation"], entry.get("recommendation_rationale") or "; ".join(entry.get("review_reasons", [])),
         )) + " |")
     lines.extend(["", "## Source notes", ""])

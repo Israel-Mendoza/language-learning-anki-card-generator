@@ -59,6 +59,18 @@ def errors(d):
             v=e.get(dim)
             if not isinstance(v,dict) or v.get("value") not in allowed: out.append(f"{p}.{dim} invalid")
             elif v["value"]!="unknown" and (not isinstance(v.get("rationale"),str) or not v["rationale"].strip() or v.get("basis") not in {"corpus","dictionary","model_estimate","source_explicit","user_reported"}): out.append(f"{p}.{dim} estimate requires rationale and basis")
+        annotations=e.get("register_annotations",[])
+        if isinstance(annotations,list):
+            annotation_forms=set()
+            for j,annotation in enumerate(annotations):
+                if not isinstance(annotation,dict): continue
+                form=annotation.get("form")
+                if isinstance(form,str):
+                    normalized=" ".join(form.casefold().split())
+                    if normalized in annotation_forms: out.append(f"{p}.register_annotations has duplicate form {form!r}")
+                    annotation_forms.add(normalized)
+                if annotation.get("marker")=="*" and (annotation.get("value")!="informal" or annotation.get("basis")!="source_explicit"):
+                    out.append(f"{p}.register_annotations[{j}]: CLE asterisk must be recorded as informal source-explicit register")
         for dim in ("source_presence","learner_utility","production_gap","acquisition_direction"):
             if dim not in e: out.append(f"{p}.{dim} is required")
         if e.get("acquisition_direction") not in direction_values: out.append(f"{p}.acquisition_direction invalid for schema v{version}")
