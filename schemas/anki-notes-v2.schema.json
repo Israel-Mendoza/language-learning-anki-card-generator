@@ -20,6 +20,7 @@
         "required": ["target", "direction", "note_type", "fields"],
         "properties": {
           "target": {"type": "string", "minLength": 1},
+          "intended_answer": {"type": "string", "minLength": 1},
           "direction": {"enum": ["active_recall", "passive_recognition"]},
           "note_type": {"type": "string", "minLength": 1},
           "fields": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}}

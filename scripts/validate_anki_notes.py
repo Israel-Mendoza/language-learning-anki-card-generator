@@ -204,7 +204,8 @@ def _generic_errors(data, approvals, note_types, assessment):
     seen = set()
     for i, note in enumerate(notes):
         if not isinstance(note, dict): out.append(f"notes[{i}] must be an object"); continue
-        if list(note) != ["target", "direction", "note_type", "fields"]:
+        expected_note_keys = ["target", "direction", "note_type"] + (["intended_answer"] if "intended_answer" in note else []) + ["fields"]
+        if list(note) != expected_note_keys:
             out.append(f"notes[{i}] keys must be target, direction, note_type, fields in order")
         target, direction, name, fields = note.get("target"), note.get("direction"), note.get("note_type"), note.get("fields")
         if not isinstance(target, str) or not target.strip(): out.append(f"notes[{i}].target must be non-empty"); continue
@@ -243,6 +244,11 @@ def _generic_errors(data, approvals, note_types, assessment):
             out.append(f"notes[{i}] cloze deletion must not be empty")
         elif ALTERNATIVE_MARKER.search(matches[0][1]):
             out.append(f"notes[{i}] cloze target appears to contain multiple answer options")
+        if isinstance(note.get("intended_answer"), str) and len(matches) == 1:
+            answer = " ".join(re.findall(r"[^\W_]+", note["intended_answer"].casefold(), flags=re.UNICODE))
+            clozed = " ".join(re.findall(r"[^\W_]+", matches[0][1].casefold(), flags=re.UNICODE))
+            if not answer or answer not in clozed:
+                out.append(f"notes[{i}] cloze deletion does not contain its intended_answer")
         if isinstance(text, str):
             without_valid = ANY_CLOZE.sub("", text)
             if "{{c" in without_valid or "}}" in without_valid: out.append(f"notes[{i}] contains malformed cloze syntax")

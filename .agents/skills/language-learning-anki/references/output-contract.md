@@ -27,4 +27,6 @@ Generic note-draft validation command:
 python3 scripts/validate_anki_notes.py output/path-to-drafts.json
 ```
 
+Given a learner-authored/linguistically reviewed content JSON, an explicit approved-target manifest, and the configured note-type file, assemble a fresh versioned draft with `python3 scripts/build_note_drafts.py authored-content.json approved-targets.json --output-dir output/new-lesson`. Content must provide one intended answer and one configured field map for every approved target/direction pair. The builder orders fields from configuration, fills omitted optional/media fields with empty strings, refuses unapproved or missing pairs, and runs the generic validator before writing. It does not call an LLM, import notes, or certify linguistic quality.
+
 The validator reads `approved_targets_file` and `note_type_config_file` relative to the draft file. `--approvals` and `--note-types` override those references. The manifest's `assessment_file` is resolved relative to the manifest and must identify the matching schema-v3 assessment.

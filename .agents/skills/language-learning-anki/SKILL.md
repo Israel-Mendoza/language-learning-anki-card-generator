@@ -66,6 +66,8 @@ Use the learner's selected note type and exact field names/order from `reference
 - Active recall: **Cloze Bilingual**, one target-language form prompted by a natural, meaning-aligned Mexican Spanish cue and target-language context.
 - Passive recognition: **Clozed Bilingual Reversed** where the supplied template supports the direction; show the target-language expression/context and cloze its Mexican Spanish meaning so the learner recognizes meaning without being required to produce the target-language expression.
 
+Once note content has been linguistically reviewed, assemble it with `scripts/build_note_drafts.py`. Provide exactly one authored card with a single intended answer for every approved target/direction pair. The tool only assembles and validates content; it does not call an LLM or import to Anki.
+
 Do not assume card rendering from a note type's name. If template behavior is unknown, flag it and ask for the supplied template/configuration before promising the review direction. Keep media fields empty without reliable user-provided assets. Do not fabricate pronunciation or media.
 
 Spanish cues/translations must be natural Mexican Spanish. Use colloquial or vulgar vocabulary when it is relevant to the meaning/register; do not euphemize it or sanitize a meaningful distinction. Do not add vulgarity gratuitously. If source expression/register is uncertain, label the uncertainty or ask a focused question.

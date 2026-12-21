@@ -185,6 +185,7 @@ LLAP-07 Learner diagnostic ─────────────────�
 - Draft generation creates new versioned artifacts and leaves assessments and approved artifacts unchanged.
 
 **Dependencies:** LLAP-03, LLAP-08.
+**Implementation note:** Added an approved-target-only assembly path that fills configured note fields, records one intended answer per card, rejects missing/unapproved pairs and writes a new versioned draft only after generic validation. It is deterministic and makes no LLM/API call. Content quality remains the selected language skill plus a separate human linguistic review; the draft remains awaiting user review and no Anki import occurs.
 
 ### LLAP-10 — Orchestrate the workflow and review in Deep Code CLI
 
