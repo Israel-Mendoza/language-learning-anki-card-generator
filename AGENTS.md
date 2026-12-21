@@ -13,3 +13,5 @@ Validate evidence-linked extraction JSON with `python3 scripts/validate_extracti
 Prepare a short unresolved familiarity batch with `scripts.diagnostic.prepare_batch(extraction, manifest, batch_size=8)` and save one response per unit with `scripts.diagnostic.record_diagnostic_answer(...)`. Explicit saved answers are skipped on resume; corrections remain in `answer_history`.
 
 Assemble new note drafts from reviewed content with `python3 scripts/build_note_drafts.py <authored-content.json> <approved-targets.json> --output-dir <new-output-dir>`. Drafts are versioned and remain awaiting user review; no command imports them into Anki.
+
+The combined workflow CLI is `python3 scripts/llap.py`: `start`, `inventory`, `status`, `resume`, `validate`, `diagnostic`, `answer`, `approve-targets`, `review`, `record-review`, and `finalize-review`. `resume` reports the next stage but does not run model-dependent extraction or drafting automatically. `finalize-review` writes a new approved JSON version after every card has a recorded approve decision. No command connects to or imports into Anki.

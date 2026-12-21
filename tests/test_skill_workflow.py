@@ -79,8 +79,8 @@ class SkillBundleTests(unittest.TestCase):
 
     def test_pipeline_scopes_resume_and_generic_validator_capabilities(self):
         body = read(PIPELINE).lower()
-        self.assertIn("local manifests can be initialized and inspected", body)
-        self.assertIn("full cli-driven stage orchestration is still pending llap-10", body)
+        self.assertIn("use `python3 scripts/llap.py`", body)
+        self.assertIn("does not automatically execute model-dependent extraction or drafting", body)
         self.assertIn("legacy schema-v1 drafts retain their lesson 15/16-specific compatibility path", body)
         self.assertIn("generic schema-v2 drafts use the approved-target manifest", body)
         self.assertIn("does not validate anki template rendering", body)

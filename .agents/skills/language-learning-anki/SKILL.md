@@ -81,7 +81,8 @@ For every target-language skill, check grammatical frame, argument structure, pr
 - Keep assessment recommendations, approved target directions, draft lifecycle, and future import state distinct.
 - Preserve supplied and approved artifacts. Never silently overwrite an approved artifact; create a new version or record explicit replacement authorization.
 - The current product scope never connects to Anki, imports notes, accesses an Anki collection, or modifies an Obsidian vault.
-- Local manifests can be initialized and inspected with `python3 scripts/workflow_state.py init|status`. The state module persists source fingerprints, learner answers, stage output/config/dependency hashes and artifact references with atomic JSON replacement. `stage_status` reports reusable, pending or invalidated work; `invalidation_reasons` identifies changed inputs. `publish_versioned` always writes a fresh artifact version. Full CLI-driven stage orchestration is still pending LLAP-10; do not claim that the workflow automatically re-runs or reuses stages yet.
+- Local manifests persist source fingerprints, learner answers, stage output/config/dependency hashes and artifact references with atomic JSON replacement. `stage_status` reports reusable, pending or invalidated work; `invalidation_reasons` identifies changed inputs. `publish_versioned` always writes a fresh artifact version. The CLI reports the next action and validates recorded artifacts; it does not automatically execute model-dependent extraction or drafting.
+- Use `python3 scripts/llap.py` for the combined start/inventory/status/resume/validate/diagnostic/answer/target-approval/card-review flow. Resume reports the next stage and does not invoke model-dependent extraction or drafting automatically. Keep the user in the loop for every learner decision and review.
 - Treat Lessons 15/16 artifacts as read-only regression/reference material. Do not offer to reprocess them or generate more lesson-specific cards by default. If the learner independently requests review, keep approved files unchanged. Generic draft structure can be validated, but template rendering and linguistic quality still need human review.
 - `BACKLOG.md` contains planning IDs, not live Jira tickets or authoritative issue statuses. Describe entries as planned work unless a separate status source is provided.
 
@@ -92,6 +93,7 @@ For every target-language skill, check grammatical frame, argument structure, pr
 - For local manifest and stage versioning mechanics, use `references/workflow-state.md`.
 - For image inventory and sequence/duplicate flags, use `references/source-inventory.md`.
 - For candidate evidence and extraction validation, use `references/extraction-contract.md`.
+- For CLI command examples and approval/review boundaries, use `references/cli-workflow.md`.
 - For new assessment JSON use `schemas/assessment-v3.schema.json`; preserve legacy v2 JSON against `schemas/assessment.schema.json`. Read `references/output-contract.md` and `references/migration-v2.md` for version-specific requirements.
 - For the historical Lesson 15 familiarity sample, use `references/lesson-15-benchmark.md`; treat it as a benchmark, not fresh source evidence.
 - For v1 legacy limitations, use `references/migration-v2.md`.

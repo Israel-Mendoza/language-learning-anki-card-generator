@@ -202,6 +202,7 @@ LLAP-07 Learner diagnostic ─────────────────�
 - MVP never connects to Anki or imports notes.
 
 **Dependencies:** LLAP-01, LLAP-04, LLAP-07, LLAP-08, LLAP-09.
+**Implementation note:** A unified local CLI now exposes session start/status/resume, image inventory, deterministic artifact validation, diagnostic batches/answers, explicit target approval manifests, per-card review decisions, and new-version batch approval. `resume` reports the next stage; model-dependent extraction/drafting still need an agent turn. No Anki import command exists. Provider disclosure/routing and end-to-end agent orchestration remain release-gate work.
 
 ### LLAP-11 — Meet the MVP release gate on a new lesson
 
