@@ -77,14 +77,15 @@ For every target-language skill, check grammatical frame, argument structure, pr
 - Keep assessment recommendations, approved target directions, draft lifecycle, and future import state distinct.
 - Preserve supplied and approved artifacts. Never silently overwrite an approved artifact; create a new version or record explicit replacement authorization.
 - The current product scope never connects to Anki, imports notes, accesses an Anki collection, or modifies an Obsidian vault.
-- Persistent resumability is planned but not implemented. Do not offer “resume from a session artifact” as a working feature or claim that existing assessment/draft JSON is a workflow session. The learner can request a read-only review of existing artifacts; that is not resumption.
-- Treat Lessons 15/16 artifacts as read-only regression/reference material. Do not offer to reprocess them or generate more lesson-specific cards by default. If the learner independently requests review, keep approved files unchanged. Current code cannot validate generic passive/reversed drafts, so do not present those as validator-certified or production-ready.
+- Local manifests can be initialized and inspected with `python3 scripts/workflow_state.py init|status`. The state module persists source fingerprints, learner answers, stage output/config/dependency hashes and artifact references with atomic JSON replacement. `stage_status` reports reusable, pending or invalidated work; `invalidation_reasons` identifies changed inputs. `publish_versioned` always writes a fresh artifact version. Full CLI-driven stage orchestration is still pending LLAP-10; do not claim that the workflow automatically re-runs or reuses stages yet.
+- Treat Lessons 15/16 artifacts as read-only regression/reference material. Do not offer to reprocess them or generate more lesson-specific cards by default. If the learner independently requests review, keep approved files unchanged. Generic draft structure can be validated, but template rendering and linguistic quality still need human review.
 - `BACKLOG.md` contains planning IDs, not live Jira tickets or authoritative issue statuses. Describe entries as planned work unless a separate status source is provided.
 
 ## References
 
 - For per-item diagnostic layout and response meanings, use `references/diagnostic-template.md`.
 - For exact existing note names/field order, use `references/anki-note-types.md`.
+- For local manifest and stage versioning mechanics, use `references/workflow-state.md`.
 - For new assessment JSON use `schemas/assessment-v3.schema.json`; preserve legacy v2 JSON against `schemas/assessment.schema.json`. Read `references/output-contract.md` and `references/migration-v2.md` for version-specific requirements.
 - For the historical Lesson 15 familiarity sample, use `references/lesson-15-benchmark.md`; treat it as a benchmark, not fresh source evidence.
 - For v1 legacy limitations, use `references/migration-v2.md`.

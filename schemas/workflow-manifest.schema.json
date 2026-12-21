@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://language-learning-anki.local/schemas/workflow-manifest.schema.json",
+  "title": "Language Learning Anki workflow manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_version", "lesson", "created_at", "updated_at", "sources", "stages", "pending_questions", "learner_answers", "target_decisions", "drafts", "validation_results", "approvals"],
+  "properties": {
+    "manifest_version": {"const": 1},
+    "lesson": {"type": "object", "additionalProperties": false, "required": ["lesson_id", "title", "language", "method"], "properties": {"lesson_id": {"type": "string", "minLength": 1}, "title": {"type": "string"}, "language": {"type": "string"}, "method": {"type": "string"}}, "description": "The method value can hold a serialized bundle identifier or human readable method name."},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "sources": {"type": "array", "items": {"type": "object", "required": ["source_id", "path", "sha256", "size_bytes", "media_type", "inspection_status"], "properties": {"source_id": {"type": "string"}, "path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "size_bytes": {"type": "integer", "minimum": 0}, "media_type": {"type": "string"}, "inspection_status": {"enum": ["pending", "inspected", "unreadable", "needs_review"]}, "printed_page": {}, "notes": {"type": "string"}}}},
+    "stages": {"type": "object", "additionalProperties": {"type": "object", "required": ["status", "output", "output_sha256", "dependencies", "config_version", "completed_at"], "properties": {"status": {"enum": ["complete", "failed", "blocked"]}, "output": {"type": "string"}, "output_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "dependencies": {"type": "object", "additionalProperties": {"type": "string"}}, "config_version": {"type": "string"}, "provider": {"type": ["string", "null"]}, "completed_at": {"type": "string", "format": "date-time"}}}},
+    "pending_questions": {"type": "array", "items": {"type": "object", "required": ["unit_id", "question"], "properties": {"unit_id": {"type": "string"}, "question": {"type": "string"}, "options": {"type": "array", "items": {"type": "string"}}}}},
+    "learner_answers": {"type": "array", "items": {"type": "object", "required": ["unit_id", "response", "provenance", "recorded_at"], "properties": {"unit_id": {"type": "string"}, "response": {}, "provenance": {"type": "string"}, "recorded_at": {"type": "string", "format": "date-time"}}}},
+    "target_decisions": {"type": "array"},
+    "drafts": {"type": "array"},
+    "validation_results": {"type": "array"},
+    "approvals": {"type": "array"}
+  }
+}

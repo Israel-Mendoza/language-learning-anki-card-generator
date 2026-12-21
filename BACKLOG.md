@@ -92,6 +92,7 @@ LLAP-07 Learner diagnostic ─────────────────�
 - No Anki collection or Obsidian vault access is needed.
 
 **Dependencies:** LLAP-02.  
+**Implementation note:** The versioned manifest schema and atomic state helper now record source fingerprints, answers, stage outputs/dependency hashes, and reusable/invalidation status; artifact publishing uses exclusive versioned filenames. Automatic end-to-end stage orchestration and the full start/resume/review CLI remain in LLAP-10.
 
 ---
 
