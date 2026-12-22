@@ -35,6 +35,21 @@ class ExportAnkiTextTests(unittest.TestCase):
         self.assertIn("#columns:Spanish Sentence\tClozed Sentence\tPronunciation\tImage\tNotes\tAudio", content)
         self.assertEqual(len(content.splitlines()), 5)
 
+    def test_single_type_can_export_with_corrected_collection_note_type_name(self):
+        content = render_tsv(
+            self.draft,
+            self.config,
+            "Clozed Bilingual Reversed",
+            "Cloze Bilingual Reversed",
+        )
+        self.assertIn("#notetype:Cloze Bilingual Reversed", content)
+        self.assertNotIn("#notetype:Clozed Bilingual Reversed", content)
+        self.assertIn("#columns:Original Sentence\tClozed Sentence - Spanish\tPronunciation\tImage\tNotes\tAudio", content)
+
+    def test_note_type_name_override_requires_single_type_filter(self):
+        with self.assertRaises(ValueError):
+            render_tsv(self.draft, self.config, anki_note_type_name="Cloze Bilingual Reversed")
+
     def test_rejects_unapproved_draft(self):
         self.draft["draft_status"] = "draft"
         with self.assertRaises(ValueError):
