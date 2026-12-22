@@ -25,8 +25,16 @@ def render_tsv(
 ) -> str:
     if draft.get("schema_version") != 2 or draft.get("draft_status") != "approved":
         raise ValueError("only an approved generic schema-v2 draft can be exported")
-    mapped = {item["name"]: item for item in note_config["note_types"]}
-    notes = [note for note in draft["notes"] if note_type_filter is None or note.get("note_type") == note_type_filter]
+    mapped = {}
+    for item in note_config["note_types"]:
+        for name in [item["name"], *item.get("aliases", [])]:
+            mapped[name] = item
+    notes = [
+        note for note in draft["notes"]
+        if note_type_filter is None
+        or note.get("note_type") == note_type_filter
+        or (note.get("note_type") in mapped and mapped[note["note_type"]]["name"] == note_type_filter)
+    ]
     if not notes:
         raise ValueError("no approved notes match the selected note type")
     for note in notes:
@@ -43,7 +51,7 @@ def render_tsv(
     if len(types) == 1:
         type_name = types[0]
         fields = mapped[type_name]["field_names"]
-        output_type_name = anki_note_type_name or type_name
+        output_type_name = anki_note_type_name or mapped[type_name]["name"]
         lines = ["#separator:Tab", "#html:false", f"#notetype:{output_type_name}", "#columns:" + "\t".join(fields)]
         for note in notes:
             row_fields = note["fields"]
@@ -52,7 +60,7 @@ def render_tsv(
         lines = ["#separator:Tab", "#html:false", "#notetype column:1", "#columns:" + "\t".join(["Note Type"] + [f"Field {i}" for i in range(1, field_count + 1)])]
         for note in notes:
             fields = mapped[note["note_type"]]["field_names"]
-            rows.append([note["note_type"]] + [note["fields"].get(field, "") for field in fields])
+            rows.append([mapped[note["note_type"]]["name"]] + [note["fields"].get(field, "") for field in fields])
     import io
     buffer = io.StringIO(newline="")
     writer = csv.writer(buffer, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_MINIMAL)

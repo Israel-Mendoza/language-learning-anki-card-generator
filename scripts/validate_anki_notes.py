@@ -104,8 +104,9 @@ def _note_type_map(note_types):
         if not isinstance(item, dict):
             out.append(f"note_types[{i}] must be an object")
             continue
-        if set(item) != {"name", "direction", "field_names", "required_nonempty_fields", "cloze_field"}: out.append(f"note_types[{i}] has missing or unknown fields")
+        if set(item) - {"name", "aliases", "direction", "field_names", "required_nonempty_fields", "cloze_field"} or {"name", "direction", "field_names", "required_nonempty_fields", "cloze_field"} - set(item): out.append(f"note_types[{i}] has missing or unknown fields")
         name, direction = item.get("name"), item.get("direction")
+        aliases = item.get("aliases", [])
         fields, required, cloze_field = item.get("field_names"), item.get("required_nonempty_fields"), item.get("cloze_field")
         if not isinstance(name, str) or not name.strip():
             out.append(f"note_types[{i}].name must be non-empty")
@@ -123,7 +124,16 @@ def _note_type_map(note_types):
             required = []
         if cloze_field not in fields:
             out.append(f"note_types[{i}].cloze_field must name a configured field")
-        mapped[name] = {"direction": direction, "field_names": fields, "required_nonempty_fields": required, "cloze_field": cloze_field}
+        config = {"name": name, "direction": direction, "field_names": fields, "required_nonempty_fields": required, "cloze_field": cloze_field}
+        if not isinstance(aliases, list) or any(not isinstance(alias, str) or not alias.strip() for alias in aliases):
+            out.append(f"note_types[{i}].aliases must be an array of non-empty strings")
+            aliases = []
+        for alias in aliases:
+            if alias in mapped or alias == name:
+                out.append(f"duplicate note type configuration alias: {alias}")
+            else:
+                mapped[alias] = config
+        mapped[name] = config
     return out, mapped
 
 

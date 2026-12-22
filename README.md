@@ -52,13 +52,12 @@ python scripts/export_anki_text.py path/to/approved-draft.json \
   --note-type "Cloze Bilingual"
 ```
 
-If the configured name differs from the exact name in your Anki collection, a single-type export can map it without changing the approved JSON:
+The archived Lesson 14 approved draft retains an older spelling of the passive note type. The exporter recognizes it as a compatibility alias and writes the exact configured Anki name, so you can export those notes without changing the approved JSON:
 
 ```bash
 python scripts/export_anki_text.py path/to/approved-draft.json \
   --output-dir path/to/exports \
-  --note-type "Clozed Bilingual Reversed" \
-  --anki-note-type-name "Cloze Bilingual Reversed"
+  --note-type "Cloze Bilingual Reversed"
 ```
 
 ### Import in Anki

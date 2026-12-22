@@ -9,7 +9,8 @@
       "cloze_field": "Clozed Sentence"
     },
     {
-      "name": "Clozed Bilingual Reversed",
+      "name": "Cloze Bilingual Reversed",
+      "aliases": ["Clozed Bilingual Reversed"],
       "direction": "passive_recognition",
       "field_names": ["Original Sentence", "Clozed Sentence - Spanish", "Pronunciation", "Image", "Notes", "Audio"],
       "required_nonempty_fields": ["Original Sentence", "Clozed Sentence - Spanish"],

@@ -14,7 +14,8 @@
         "additionalProperties": false,
         "required": ["name", "direction", "field_names", "required_nonempty_fields", "cloze_field"],
         "properties": {
-          "name": {"type": "string", "minLength": 1},
+            "name": {"type": "string", "minLength": 1},
+            "aliases": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
           "direction": {"enum": ["active_recall", "passive_recognition"]},
           "field_names": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
           "required_nonempty_fields": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},

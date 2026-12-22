@@ -27,7 +27,7 @@ class ExportAnkiTextTests(unittest.TestCase):
         self.assertEqual(lines[3], "#columns:Note Type\tField 1\tField 2\tField 3\tField 4\tField 5\tField 6")
         rows = list(csv.reader(io.StringIO("\n".join(lines[4:]), newline=""), delimiter="\t"))
         self.assertEqual(rows[0][:3], ["Cloze Bilingual", "¿Qué onda?", "{{c1::salut}}"])
-        self.assertEqual(rows[1][:3], ["Clozed Bilingual Reversed", "Ça va ?", "{{c1::¿Qué tal?}}"])
+        self.assertEqual(rows[1][:3], ["Cloze Bilingual Reversed", "Ça va ?", "{{c1::¿Qué tal?}}"])
 
     def test_single_type_uses_configured_field_names(self):
         content = render_tsv(self.draft, self.config, "Cloze Bilingual")
@@ -45,6 +45,10 @@ class ExportAnkiTextTests(unittest.TestCase):
         self.assertIn("#notetype:Cloze Bilingual Reversed", content)
         self.assertNotIn("#notetype:Clozed Bilingual Reversed", content)
         self.assertIn("#columns:Original Sentence\tClozed Sentence - Spanish\tPronunciation\tImage\tNotes\tAudio", content)
+
+    def test_legacy_alias_filter_exports_under_canonical_name(self):
+        content = render_tsv(self.draft, self.config, "Clozed Bilingual Reversed")
+        self.assertIn("#notetype:Cloze Bilingual Reversed", content)
 
     def test_note_type_name_override_requires_single_type_filter(self):
         with self.assertRaises(ValueError):
